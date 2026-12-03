@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =============================================================================
+   MASTER 4-COLOR SYSTEM (DRIVEN EXCLUSIVELY BY Frontend/src/theme.js)
+   =============================================================================
+   Only 4 colors exist across the entire website:
+   1. --theme-primary (Primary components -> text inside MUST be white)
+   2. --theme-accent  (Accent components  -> text inside MUST be black)
+   3. --theme-white   (Light Mode backgrounds & text on primary/black)
+   4. --theme-black   (Dark Mode backgrounds & text on accent/white)
+   ============================================================================= */
+
+:root {
+  --theme-primary: #422057;
+  --theme-accent: #FFD662;
+  --theme-white: #FFFFFF;
+  --theme-black: #000000;
+
+  /* Light Mode Semantic Tokens */
+  --bg-app: var(--theme-white);
+  --bg-surface: var(--theme-white);
+  --text-main: var(--theme-black);
+  --border-main: var(--theme-primary);
+}
+
+.dark {
+  /* Dark Mode Semantic Tokens */
+  --bg-app: var(--theme-black);
+  --bg-surface: var(--theme-black);
+  --text-main: var(--theme-white);
+  --border-main: var(--theme-accent);
+}
+
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-accent: var(--theme-accent);
+  --color-white: var(--theme-white);
+  --color-black: var(--theme-black);
+}
+
+/* =============================================================================
+   1. NO LINEAR GRADIENTS ANYWHERE - SOLID COLORS ONLY
+   ============================================================================= */
+*, *::before, *::after {
+  --tw-gradient-from: transparent !important;
+  --tw-gradient-to: transparent !important;
+  --tw-gradient-stops: transparent !important;
+}
+
+[class*="bg-gradient-"], [class*="bg-linear-"] {
+  background-image: none !important;
+}
+
+/* =============================================================================
+   2. STRICT 4-COLOR COMPONENT TEXT RULES (RULES 3 & 4)
+   - Rule 3: Text inside a Primary component is ALWAYS White (--theme-white)
+   - Rule 4: Text inside an Accent component is ALWAYS Black (--theme-black)
+   ============================================================================= */
+html, body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+/* Surface containers adapt automatically between Light (White) & Dark (Black) */
+.bg-surface {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-main) !important;
+}
+
+/* Primary components -> Background: Primary, Text: White */
+.bg-primary {
+  background-color: var(--theme-primary) !important;
+  color: var(--theme-white) !important;
+}
+
+.bg-primary *:not(.bg-accent):not(.bg-accent *):not(.bg-white):not(.bg-white *) {
+  color: var(--theme-white) !important;
+}
+
+/* Accent components -> Background: Accent, Text: Black */
+.bg-accent {
+  background-color: var(--theme-accent) !important;
+  color: var(--theme-black) !important;
+}
+
+.bg-accent *:not(.bg-primary):not(.bg-primary *):not(.bg-black):not(.bg-black *) {
+  color: var(--theme-black) !important;
+}
+
+/* White components -> Background: White, Text: Black */
+.bg-white:not(.bg-surface) {
+  background-color: var(--theme-white);
+  color: var(--theme-black);
+}
+
+/* Black components -> Background: Black, Text: White */
+.bg-black:not(.bg-surface) {
+  background-color: var(--theme-black);
+  color: var(--theme-white);
+}
+
+.bg-black *:not(.bg-accent):not(.bg-accent *):not(.bg-white):not(.bg-white *) {
+  color: var(--theme-white);
+}
+
+/* Base text contrast by theme mode (non-!important so bg-primary / bg-accent always win) */
+html:not(.dark) h1, html:not(.dark) h2, html:not(.dark) h3,
+html:not(.dark) h4, html:not(.dark) h5, html:not(.dark) h6,
+html:not(.dark) p, html:not(.dark) label, html:not(.dark) td,
+html:not(.dark) strong, html:not(.dark) b {
+  color: var(--theme-black);
+}
+
+html.dark h1, html.dark h2, html.dark h3,
+html.dark h4, html.dark h5, html.dark h6,
+html.dark p, html.dark label, html.dark td,
+html.dark strong, html.dark b {
+  color: var(--theme-white);
+}
+
+/* =============================================================================
+   3. NAVBAR: ALWAYS PRIMARY BACKGROUND (LIGHT & DARK) & WHITE TEXT
+   ============================================================================= */
+.navbar-container {
+  background-color: var(--theme-primary) !important;
+  color: var(--theme-white) !important;
+}
+
+.navbar-container *:not(.bg-accent):not(.bg-accent *):not(.bg-white):not(.bg-white *) {
+  color: var(--theme-white) !important;
+}
+
+/* =============================================================================
+   4. NAVBAR SCROLLBAR REMOVAL & CLEAN APP SCROLLBAR
+   ============================================================================= */
+aside, aside nav, .no-scrollbar, nav[class*="overflow-y-auto"] {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+aside::-webkit-scrollbar,
+aside nav::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar,
+nav[class*="overflow-y-auto"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-primary);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--theme-accent);
+}
+
+/* =============================================================================
+   5. FORM INPUTS, SELECTS, TABLES & INTERACTIVE HOVER EFFECTS
+   ============================================================================= */
+button, a[class*="btn"], button[type="button"], button[type="submit"] {
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease !important;
+}
+
+button:hover:not(:disabled), a[class*="btn"]:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-main);
+  border-radius: 0.75rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-main);
+  opacity: 0.55;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover:not(:disabled):not([readonly]),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  border-color: var(--theme-accent) !important;
+  box-shadow: 0 0 0 1px var(--theme-accent) !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 0 0 2px var(--theme-accent) !important;
+}
+
+.dark input:focus, .dark select:focus, .dark textarea:focus {
+  border-color: var(--theme-accent) !important;
+  box-shadow: 0 0 0 2px var(--theme-primary) !important;
+}
+
+/* Tables strictly obey 4-color scheme */
+table {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border-color: var(--border-main);
+}
+
+table thead th {
+  background-color: var(--theme-primary) !important;
+  color: var(--theme-white) !important;
+  border-bottom: 2px solid var(--theme-accent) !important;
+}
+
+table td {
+  border-color: var(--border-main) !important;
+  color: var(--text-main);
+}
+
+table tbody tr:hover {
+  outline: 1px solid var(--border-main);
+}
+
+/* =============================================================================
+   6. PROFESSIONAL ROUNDED CORNERS EVERYWHERE
+   ============================================================================= */
+.card, [class*="rounded-md"], [class*="rounded-lg"], [class*="rounded-xl"] {
+  border-radius: 0.75rem;
+}
+
+button {
+  border-radius: 0.75rem;
+}
