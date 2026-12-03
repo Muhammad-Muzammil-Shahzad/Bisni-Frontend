@@ -747,7 +747,7 @@ const InvoiceCreate = () => {
                       onChange={handleInputChange} required
                       className="w-full px-3 py-2 rounded-xl text-sm">
                       <option value="">Select delivery method</option>
-                      <option value="TCS">TCS</option>
+                      <option value="TCS (Acc_No:560737)">TCS</option>
                       <option value="M&P">M&P</option>
                       <option value="P/O">P/O</option>
                       <option value="By Hand">By Hand</option>

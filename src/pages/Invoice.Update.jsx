@@ -537,7 +537,7 @@ const InvoiceUpdate = () => {
                       className="w-full px-2.5 py-1.5 rounded-xl text-xs">
                       <option value="">Select delivery method</option>
                       <option value="By Hand">By Hand</option>
-                      <option value="TCS">TCS</option>
+                      <option value="TCS (Acc_No:560737)">TCS</option>
                       <option value="M&P">M&P</option>
                       <option value="P/O">P/O</option>
                     </select>

@@ -380,7 +380,7 @@ const EmployeeCreate = () => {
                             required
                             className="w-full px-2 py-1.5 rounded-xl text-xs">
                             <option value="">Select method</option>
-                            <option value="TCS">TCS</option>
+                            <option value="TCS (Acc_No:560737)">TCS</option>
                             <option value="M&P">M&P</option>
                             <option value="P/O">P/O</option>
                             <option value="By Hand">By Hand</option>
