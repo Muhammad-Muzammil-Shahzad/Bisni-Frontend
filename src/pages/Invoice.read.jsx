@@ -713,7 +713,7 @@ const InvoiceRead = () => {
                         <div><span className="font-semibold">Mobile: </span><span className="font-bold">{invoice.customerMobileNumber1}</span></div>
                       )}
                       <div><span className="font-semibold">Items: </span><span className="font-bold">{calculateTotalItems(invoice.products)}</span></div>
-                      <div><span className="font-semibold">D/T: </span><span className="font-bold">{invoice.deliveredThrough || 'N/A'}</span></div>
+                      <div><span className="font-semibold">D/T: </span><span className="font-bold">{invoice.deliveredThrough.substring(0,3) || 'N/A'}</span></div>
                     </div>
                     <div className="flex gap-1.5">
                       <button onClick={() => handleViewInvoice(invoice)}
