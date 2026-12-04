@@ -17,10 +17,10 @@
 export const THEME_COLORS = {
 
   //1 Teal Ocean
-  primary: '#0fa3a8',
-  accent: '#82ece4',
-  white: '#d9faf6',
-  black: '#062c30',
+  // primary: '#0fa3a8',
+  // accent: '#82ece4',
+  // white: '#d9faf6',
+  // black: '#062c30',
 
   //2 Midnight Emerald
   // primary: '#174d38',
@@ -64,6 +64,13 @@ export const THEME_COLORS = {
   //  accent: '#d6b6f5',
   //  white: '#f3e8ff',
   //  black: '#24103d',
+
+  
+  //  4col
+      primary: '#10b981',
+      accent: '#6ee7b7',
+      white: '#f0f7f2',
+      black: '#111a17',
 };
 
 /**
